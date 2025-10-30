@@ -1,0 +1,22 @@
+{
+  "name": "f1-mev-security",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "test:watch": "npx hardhat test --watch",
+    "flatten": "npx hardhat flatten contracts/VulnerablePool.sol > flattened/VulnerablePool_flat.sol"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+    "chai": "^4.5.0",
+    "ethers": "^6.15.0"
+  }
+}
