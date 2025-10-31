@@ -1,3 +1,4 @@
+const CONTRACT_ADDRESS= "0xd9145CCE52D386f254917e481eB44e9943F39138";
 let web3, contract;
 const connectWalletButton = document.getElementById("connectWallet");
 const walletAddressEl = document.getElementById("walletAddress");
@@ -9,8 +10,210 @@ const pitstopTable = document.getElementById("pitstopTable");
 const txInfo = document.getElementById("txInfo");
 
 // ======= REPLACE THESE TWO with your contract values after deploy =======
-const CONTRACT_ADDRESS = "0xPASTE_YOUR_CONTRACT_ADDRESS_HERE";
-const CONTRACT_ABI = [ /* PASTE ABI JSON ARRAY HERE */ ];
+const CONTRACT_ADDRESS = "0xd9145CCE52D386f254917e481eB44e9943F39138";
+const CONTRACT_ABI = [ [
+	{
+		"inputs": [],
+		"stateMutability": "nonpayable",
+		"type": "constructor"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "uint256",
+				"name": "carId",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "lapNumber",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "tireType",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "string",
+				"name": "fuelStatus",
+				"type": "string"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "timestamp",
+				"type": "uint256"
+			}
+		],
+		"name": "PitstopAdded",
+		"type": "event"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "_carId",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "_lapNumber",
+				"type": "uint256"
+			},
+			{
+				"internalType": "string",
+				"name": "_tireType",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "_fuelStatus",
+				"type": "string"
+			}
+		],
+		"name": "addPitstop",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "clearAllPitstops",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getAllPitstops",
+		"outputs": [
+			{
+				"components": [
+					{
+						"internalType": "uint256",
+						"name": "carId",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "lapNumber",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "tireType",
+						"type": "string"
+					},
+					{
+						"internalType": "string",
+						"name": "fuelStatus",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					}
+				],
+				"internalType": "struct PitstopTracker.Pitstop[]",
+				"name": "",
+				"type": "tuple[]"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "owner",
+		"outputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"name": "pitstopCount",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"name": "pitstops",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "carId",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "lapNumber",
+				"type": "uint256"
+			},
+			{
+				"internalType": "string",
+				"name": "tireType",
+				"type": "string"
+			},
+			{
+				"internalType": "string",
+				"name": "fuelStatus",
+				"type": "string"
+			},
+			{
+				"internalType": "uint256",
+				"name": "timestamp",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "newOwner",
+				"type": "address"
+			}
+		],
+		"name": "transferOwnership",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	}
+] ];
 // =======================================================================
 
 // helper to render table rows
